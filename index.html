@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#121143">
+  <title>星际合成 · 宇宙大爆炸</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="星际合成 · 宇宙大爆炸">
+    <div id="scene">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <header id="hud">
+        <h1 class="sr">星际合成 · 宇宙大爆炸</h1>
+        <canvas id="headArt" aria-hidden="true"></canvas>
+        <button id="sound" class="hit" aria-label="静音" aria-pressed="false"></button>
+        <button id="restart" class="hit" aria-label="重新开始"></button>
+        <div id="points"><span class="sr">得分</span><output id="score">0</output></div>
+        <div id="record"><span class="sr">最高分</span><output id="best">0</output></div>
+        <div id="next" role="img" aria-label="下一颗"></div>
+        <button id="atlas" class="hit" aria-label="进化图谱" aria-haspopup="dialog"></button>
+      </header>
+      <canvas id="board" tabindex="0" aria-label="引力舱，左右滑动瞄准，松手投放。键盘可使用方向键和空格投放。"></canvas>
+      <section id="tools" aria-label="星能道具">
+        <canvas id="toolArt" aria-hidden="true"></canvas>
+        <button id="shake" class="hit" aria-label="引力震荡"></button>
+        <button id="laser" class="hit" aria-label="激光清除"></button>
+        <button id="evolve" class="hit" aria-label="精准进化"></button>
+      </section>
+      <div id="tip" role="status" hidden></div>
+    </div>
+    <canvas id="festival" aria-hidden="true" hidden></canvas>
+    <div id="veil" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <button id="close" aria-label="关闭">×</button>
+        <canvas id="crest" aria-hidden="true"></canvas>
+        <h2 id="dialogTitle"></h2>
+        <div id="guide" hidden>
+          <p>两颗相同天体相碰，就会合成下一级</p>
+          <div id="catalog"></div>
+          <div class="legend">两颗终极黑洞相撞将触发超新星湮灭</div>
+        </div>
+        <div id="confirm" hidden>
+          <p>本局得分和道具将重置，保留历史纪录</p>
+          <button class="action" id="reset">重新开始</button>
+          <button class="action alt" id="cancel">继续挑战</button>
+        </div>
+        <div id="result" hidden>
+          <div class="over-score"><span>本局得分</span><strong id="total"></strong></div>
+          <div class="stats">
+            <div><span>历史最高分</span><strong id="peak"></strong></div>
+            <div><span>合成次数</span><strong id="merges"></strong></div>
+            <div><span>最高连击</span><strong id="chain"></strong></div>
+          </div>
+          <div class="achieved">
+            <canvas id="highest"></canvas>
+            <span>已解锁最高天体</span><strong id="discovery"></strong>
+          </div>
+          <button class="action" id="revive"><i aria-hidden="true"></i>星能复活<small>清除顶部 3 颗天体 · 本局限 1 次</small></button>
+          <div id="spent" hidden>本局已使用星能复活</div>
+          <button class="action alt" id="again">再来一局</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
